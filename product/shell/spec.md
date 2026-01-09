@@ -7,9 +7,11 @@ The SMSC shell provides a dark sidebar navigation pattern optimized for long ana
 ## Navigation Structure
 
 ### Primary Action
+
 - **Claim Case** — Prominent blue button for the most common analyst action
 
 ### Main Navigation
+
 - **Dashboard** → Dashboard section (home view)
 - **Case Queues** → Case Management section
   - Sub-items for different queue types (expandable)
@@ -18,19 +20,23 @@ The SMSC shell provides a dark sidebar navigation pattern optimized for long ana
   - Terminated Accounts (sub-item)
 
 ### External Tools (optional)
+
 - **Grafana** — Link to external monitoring
 - **Multi-Tenant** — Link to multi-tenant tools
 
 ### Utility Navigation
+
 - **Notifications** — With unread count badge
 - **Settings** — User and app preferences
 - **Help** — Documentation and support
+- **Theme Toggle** — Cycle between Light, Dark, and System themes
 
 ## User Menu
 
 **Location:** Bottom of sidebar
 
 **Contents:**
+
 - User avatar (initials fallback if no image)
 - Analyst name
 - Dropdown menu:
@@ -41,12 +47,14 @@ The SMSC shell provides a dark sidebar navigation pattern optimized for long ana
 ## Layout Pattern
 
 **Sidebar Navigation:**
+
 - Fixed-width sidebar (256px) on the left
 - Dark slate background (`slate-900`)
 - White/light content area on the right
 - Content area scrolls independently
 
 **Sidebar Structure (top to bottom):**
+
 1. Sophos logo + app name
 2. Claim Case button
 3. Main navigation items
@@ -63,11 +71,13 @@ The SMSC shell provides a dark sidebar navigation pattern optimized for long ana
 ## Design Tokens Applied
 
 **Colors:**
+
 - Primary: `blue` — Claim Case button, active nav items, links
 - Secondary: `emerald` — Notification badge, success states
 - Neutral: `slate` — Sidebar background (`slate-900`), text, borders
 
 **Typography:**
+
 - Heading/Body: `Inter` — All navigation text
 - Mono: `JetBrains Mono` — For any technical content
 
@@ -77,5 +87,7 @@ The SMSC shell provides a dark sidebar navigation pattern optimized for long ana
 - Hover states use subtle slate lightening
 - Icons from lucide-react for consistency
 - Notification badge shows count (red/emerald based on urgency)
-- Sidebar supports light/dark mode (sidebar stays dark in both)
+- Sidebar stays dark in both light and dark modes for consistency
 - Sub-navigation items are indented and collapsible
+- Theme toggle cycles through Light → Dark → System modes
+- Theme preference is persisted to localStorage

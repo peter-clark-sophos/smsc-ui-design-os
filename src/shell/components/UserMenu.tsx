@@ -1,46 +1,52 @@
-import { useState, useRef, useEffect } from 'react'
-import { LogOut, User, Settings, ChevronUp } from 'lucide-react'
+import { useState, useRef, useEffect } from "react";
+import { LogOut, User, Settings, ChevronUp } from "lucide-react";
 
 export interface UserMenuProps {
   /** Current user information */
   user: {
-    name: string
-    email?: string
-    avatarUrl?: string
-    role?: string
-  }
+    name: string;
+    email?: string;
+    avatarUrl?: string;
+    role?: string;
+  };
   /** Called when user clicks logout */
-  onLogout?: () => void
+  onLogout?: () => void;
   /** Called when user clicks profile */
-  onProfile?: () => void
+  onProfile?: () => void;
   /** Called when user clicks preferences */
-  onPreferences?: () => void
+  onPreferences?: () => void;
 }
 
 function getInitials(name: string): string {
   return name
-    .split(' ')
+    .split(" ")
+    .filter((part) => part.length > 0)
     .map((part) => part[0])
-    .join('')
+    .join("")
     .toUpperCase()
-    .slice(0, 2)
+    .slice(0, 2);
 }
 
-export function UserMenu({ user, onLogout, onProfile, onPreferences }: UserMenuProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const menuRef = useRef<HTMLDivElement>(null)
+export function UserMenu({
+  user,
+  onLogout,
+  onProfile,
+  onPreferences,
+}: UserMenuProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   // Close menu when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsOpen(false)
+        setIsOpen(false);
       }
     }
 
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <div ref={menuRef} className="relative">
@@ -65,7 +71,9 @@ export function UserMenu({ user, onLogout, onProfile, onPreferences }: UserMenuP
 
         {/* Name and role */}
         <div className="flex-1 text-left min-w-0">
-          <div className="text-sm font-medium text-white truncate">{user.name}</div>
+          <div className="text-sm font-medium text-white truncate">
+            {user.name}
+          </div>
           {user.role && (
             <div className="text-xs text-slate-400 truncate">{user.role}</div>
           )}
@@ -74,7 +82,9 @@ export function UserMenu({ user, onLogout, onProfile, onPreferences }: UserMenuP
         {/* Chevron */}
         <ChevronUp
           size={16}
-          className={`text-slate-400 transition-transform ${isOpen ? '' : 'rotate-180'}`}
+          className={`text-slate-400 transition-transform ${
+            isOpen ? "" : "rotate-180"
+          }`}
         />
       </button>
 
@@ -85,7 +95,9 @@ export function UserMenu({ user, onLogout, onProfile, onPreferences }: UserMenuP
           <div className="px-4 py-3 border-b border-slate-700">
             <div className="text-sm font-medium text-white">{user.name}</div>
             {user.email && (
-              <div className="text-xs text-slate-400 truncate">{user.email}</div>
+              <div className="text-xs text-slate-400 truncate">
+                {user.email}
+              </div>
             )}
           </div>
 
@@ -94,8 +106,8 @@ export function UserMenu({ user, onLogout, onProfile, onPreferences }: UserMenuP
             <button
               type="button"
               onClick={() => {
-                onProfile?.()
-                setIsOpen(false)
+                onProfile?.();
+                setIsOpen(false);
               }}
               className="w-full flex items-center gap-3 px-4 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white transition-colors"
             >
@@ -106,8 +118,8 @@ export function UserMenu({ user, onLogout, onProfile, onPreferences }: UserMenuP
             <button
               type="button"
               onClick={() => {
-                onPreferences?.()
-                setIsOpen(false)
+                onPreferences?.();
+                setIsOpen(false);
               }}
               className="w-full flex items-center gap-3 px-4 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white transition-colors"
             >
@@ -120,8 +132,8 @@ export function UserMenu({ user, onLogout, onProfile, onPreferences }: UserMenuP
             <button
               type="button"
               onClick={() => {
-                onLogout?.()
-                setIsOpen(false)
+                onLogout?.();
+                setIsOpen(false);
               }}
               className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-400 hover:bg-slate-700 hover:text-red-300 transition-colors"
             >
@@ -132,5 +144,5 @@ export function UserMenu({ user, onLogout, onProfile, onPreferences }: UserMenuP
         </div>
       )}
     </div>
-  )
+  );
 }

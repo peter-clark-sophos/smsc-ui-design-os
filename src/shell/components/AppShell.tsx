@@ -1,27 +1,29 @@
-import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
-import { MainNav, type NavItem } from './MainNav'
-import { UserMenu, type UserMenuProps } from './UserMenu'
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { MainNav, type NavItem } from "./MainNav";
+import { UserMenu, type UserMenuProps } from "./UserMenu";
+import { ThemeToggle } from "./ThemeToggle";
+import { SophosLogo } from "./SophosLogo";
 
 export interface AppShellProps {
   /** The main content to render in the content area */
-  children: React.ReactNode
+  children: React.ReactNode;
   /** Navigation items for the sidebar */
-  navigationItems: NavItem[]
+  navigationItems: NavItem[];
   /** Utility navigation items (Settings, Help, etc.) */
-  utilityItems?: NavItem[]
+  utilityItems?: NavItem[];
   /** Current user information */
-  user?: UserMenuProps['user']
+  user?: UserMenuProps["user"];
   /** Notification count to display */
-  notificationCount?: number
+  notificationCount?: number;
   /** Called when a navigation item is clicked */
-  onNavigate?: (href: string) => void
+  onNavigate?: (href: string) => void;
   /** Called when user clicks logout */
-  onLogout?: () => void
+  onLogout?: () => void;
   /** Called when Claim Case button is clicked */
-  onClaimCase?: () => void
+  onClaimCase?: () => void;
   /** Called when notifications icon is clicked */
-  onNotificationsClick?: () => void
+  onNotificationsClick?: () => void;
 }
 
 export function AppShell({
@@ -35,7 +37,7 @@ export function AppShell({
   onClaimCase,
   onNotificationsClick,
 }: AppShellProps) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
     <div className="flex h-screen bg-white dark:bg-slate-950">
@@ -44,7 +46,7 @@ export function AppShell({
         type="button"
         className="fixed top-4 left-4 z-50 p-2 rounded-lg bg-slate-800 text-white lg:hidden"
         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
       >
         {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
@@ -63,15 +65,13 @@ export function AppShell({
           fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-white
           transform transition-transform duration-200 ease-in-out
           lg:relative lg:translate-x-0
-          ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
+          ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"}
         `}
       >
         <div className="flex flex-col h-full">
           {/* Logo */}
           <div className="flex items-center gap-2 px-4 py-4 border-b border-slate-800">
-            <div className="flex items-center justify-center w-8 h-8 rounded bg-blue-600 text-white font-bold text-sm">
-              S
-            </div>
+            <SophosLogo size={32} className="shrink-0" />
             <span className="font-semibold text-lg tracking-tight">SOPHOS</span>
           </div>
 
@@ -104,8 +104,8 @@ export function AppShell({
             <MainNav
               items={navigationItems}
               onNavigate={(href) => {
-                onNavigate?.(href)
-                setIsMobileMenuOpen(false)
+                onNavigate?.(href);
+                setIsMobileMenuOpen(false);
               }}
             />
           </nav>
@@ -115,15 +115,19 @@ export function AppShell({
             <MainNav
               items={utilityItems}
               onNavigate={(href) => {
-                if (href === '/notifications') {
-                  onNotificationsClick?.()
+                if (href === "/notifications") {
+                  onNotificationsClick?.();
                 } else {
-                  onNavigate?.(href)
+                  onNavigate?.(href);
                 }
-                setIsMobileMenuOpen(false)
+                setIsMobileMenuOpen(false);
               }}
               notificationCount={notificationCount}
             />
+            {/* Theme Toggle */}
+            <div className="mt-1">
+              <ThemeToggle />
+            </div>
           </div>
 
           {/* User Menu */}
@@ -137,10 +141,8 @@ export function AppShell({
 
       {/* Main Content */}
       <main className="flex-1 overflow-auto lg:ml-0">
-        <div className="min-h-full">
-          {children}
-        </div>
+        <div className="min-h-full">{children}</div>
       </main>
     </div>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState } from "react";
 import {
   LayoutDashboard,
   FolderOpen,
@@ -10,34 +10,34 @@ import {
   ChevronDown,
   ChevronRight,
   type LucideIcon,
-} from 'lucide-react'
+} from "lucide-react";
 
 export interface NavItem {
   /** Display label for the nav item */
-  label: string
+  label: string;
   /** Navigation target */
-  href: string
+  href: string;
   /** Icon name from lucide-react */
-  icon?: string
+  icon?: string;
   /** Whether this item is currently active */
-  isActive?: boolean
+  isActive?: boolean;
   /** Child navigation items (for expandable sections) */
-  children?: NavItem[]
+  children?: NavItem[];
 }
 
 interface MainNavProps {
   /** Navigation items to display */
-  items: NavItem[]
+  items: NavItem[];
   /** Called when a navigation item is clicked */
-  onNavigate?: (href: string) => void
+  onNavigate?: (href: string) => void;
   /** Notification count (shown on notifications item) */
-  notificationCount?: number
+  notificationCount?: number;
 }
 
 // Icon mapping for string-based icon names
 const iconMap: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard,
-  'folder-open': FolderOpen,
+  "folder-open": FolderOpen,
   cases: FolderOpen,
   users: Users,
   workforce: Users,
@@ -47,43 +47,47 @@ const iconMap: Record<string, LucideIcon> = {
   notifications: Bell,
   settings: Settings,
   help: HelpCircle,
-}
+};
 
 function getIcon(iconName?: string): LucideIcon | null {
-  if (!iconName) return null
-  return iconMap[iconName.toLowerCase()] || null
+  if (!iconName) return null;
+  return iconMap[iconName.toLowerCase()] || null;
 }
 
-export function MainNav({ items, onNavigate, notificationCount = 0 }: MainNavProps) {
-  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set())
+export function MainNav({
+  items,
+  onNavigate,
+  notificationCount = 0,
+}: MainNavProps) {
+  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
 
   const toggleExpanded = (href: string) => {
     setExpandedItems((prev) => {
-      const next = new Set(prev)
+      const next = new Set(prev);
       if (next.has(href)) {
-        next.delete(href)
+        next.delete(href);
       } else {
-        next.add(href)
+        next.add(href);
       }
-      return next
-    })
-  }
+      return next;
+    });
+  };
 
   const handleItemClick = (item: NavItem) => {
     if (item.children && item.children.length > 0) {
-      toggleExpanded(item.href)
+      toggleExpanded(item.href);
     } else {
-      onNavigate?.(item.href)
+      onNavigate?.(item.href);
     }
-  }
+  };
 
   return (
     <ul className="space-y-1">
       {items.map((item) => {
-        const Icon = getIcon(item.icon)
-        const hasChildren = item.children && item.children.length > 0
-        const isExpanded = expandedItems.has(item.href)
-        const isNotifications = item.href === '/notifications'
+        const Icon = getIcon(item.icon);
+        const hasChildren = item.children && item.children.length > 0;
+        const isExpanded = expandedItems.has(item.href);
+        const isNotifications = item.href === "/notifications";
 
         return (
           <li key={item.href}>
@@ -95,25 +99,29 @@ export function MainNav({ items, onNavigate, notificationCount = 0 }: MainNavPro
                 transition-colors
                 ${
                   item.isActive
-                    ? 'bg-slate-800 text-white border-l-2 border-blue-500 -ml-0.5 pl-[calc(0.75rem+2px)]'
-                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                    ? "bg-slate-800 text-white border-l-2 border-blue-500 -ml-0.5 pl-[calc(0.75rem+2px)]"
+                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
                 }
               `}
             >
               {Icon && <Icon size={18} className="shrink-0" />}
               <span className="flex-1 truncate">{item.label}</span>
-              
+
               {/* Notification badge */}
               {isNotifications && notificationCount > 0 && (
                 <span className="flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-semibold bg-red-500 text-white rounded-full">
-                  {notificationCount > 99 ? '99+' : notificationCount}
+                  {notificationCount > 99 ? "99+" : notificationCount}
                 </span>
               )}
-              
+
               {/* Expand/collapse chevron */}
               {hasChildren && (
                 <span className="text-slate-400">
-                  {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                  {isExpanded ? (
+                    <ChevronDown size={16} />
+                  ) : (
+                    <ChevronRight size={16} />
+                  )}
                 </span>
               )}
             </button>
@@ -121,7 +129,7 @@ export function MainNav({ items, onNavigate, notificationCount = 0 }: MainNavPro
             {/* Child items */}
             {hasChildren && isExpanded && (
               <ul className="mt-1 ml-6 space-y-1">
-                {item.children!.map((child) => (
+                {item.children?.map((child) => (
                   <li key={child.href}>
                     <button
                       type="button"
@@ -131,8 +139,8 @@ export function MainNav({ items, onNavigate, notificationCount = 0 }: MainNavPro
                         transition-colors
                         ${
                           child.isActive
-                            ? 'bg-slate-800 text-white'
-                            : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                            ? "bg-slate-800 text-white"
+                            : "text-slate-400 hover:bg-slate-800 hover:text-white"
                         }
                       `}
                     >
@@ -143,8 +151,8 @@ export function MainNav({ items, onNavigate, notificationCount = 0 }: MainNavPro
               </ul>
             )}
           </li>
-        )
+        );
       })}
     </ul>
-  )
+  );
 }
