@@ -1,0 +1,161 @@
+{
+  "_meta": {
+    "models": {
+      "accounts": "A Sophos customer account receiving MDR protection. Used in the customer selector to scope which notes are displayed.",
+      "analysts": "A Sophos MDR team member who creates and manages notes. Shown as the author of each note.",
+      "notes": "A customer note containing rich HTML content. Notes are categorized (Billing, MDR, General) and linked to a specific customer account."
+    },
+    "relationships": [
+      "Each Note belongs to an Account (the customer the note is about)",
+      "Each Note tracks which Analyst created it via the createdBy field"
+    ]
+  },
+  "accounts": [
+    {
+      "id": "acc-001",
+      "name": "Meridian Healthcare Systems"
+    },
+    {
+      "id": "acc-002",
+      "name": "Northwind Financial Group"
+    },
+    {
+      "id": "acc-003",
+      "name": "Cascade Manufacturing Ltd"
+    },
+    {
+      "id": "acc-004",
+      "name": "Summit Retail Partners"
+    },
+    {
+      "id": "acc-005",
+      "name": "Apex Legal Services"
+    }
+  ],
+  "analysts": [
+    {
+      "id": "analyst-001",
+      "name": "Sarah Chen"
+    },
+    {
+      "id": "analyst-002",
+      "name": "Marcus Johnson"
+    },
+    {
+      "id": "analyst-003",
+      "name": "Elena Rodriguez"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-001",
+      "accountId": "acc-001",
+      "category": "MDR",
+      "content": "<p>Customer reported unusual login attempts from Eastern Europe. Investigated and confirmed brute force attempt on VPN gateway. Recommended enabling MFA on all admin accounts.</p>",
+      "createdBy": {
+        "id": "analyst-001",
+        "name": "Sarah Chen"
+      },
+      "createdAt": "2026-01-20T14:32:00Z"
+    },
+    {
+      "id": "note-002",
+      "accountId": "acc-001",
+      "category": "Billing",
+      "content": "<p>Annual renewal coming up on March 15. Customer interested in adding 50 additional endpoints. Sent updated quote to procurement team.</p>",
+      "createdBy": {
+        "id": "analyst-002",
+        "name": "Marcus Johnson"
+      },
+      "createdAt": "2026-01-18T09:15:00Z"
+    },
+    {
+      "id": "note-003",
+      "accountId": "acc-001",
+      "category": "General",
+      "content": "<p>Primary contact changed from James Wright to <strong>Diana Palmer</strong> (d.palmer@meridianhealth.com). Updated in Central.</p>",
+      "createdBy": {
+        "id": "analyst-001",
+        "name": "Sarah Chen"
+      },
+      "createdAt": "2026-01-15T11:45:00Z"
+    },
+    {
+      "id": "note-004",
+      "accountId": "acc-002",
+      "category": "MDR",
+      "content": "<p>Completed quarterly threat review with customer security team. Key findings:</p><ul><li>12 blocked ransomware attempts in Q4</li><li>Phishing attempts up 23% vs Q3</li><li>Recommended additional endpoint hardening on trading floor workstations</li></ul><p>Follow-up scheduled for April.</p>",
+      "createdBy": {
+        "id": "analyst-003",
+        "name": "Elena Rodriguez"
+      },
+      "createdAt": "2026-01-19T16:20:00Z"
+    },
+    {
+      "id": "note-005",
+      "accountId": "acc-002",
+      "category": "Billing",
+      "content": "<p>Invoice #INV-2026-0142 disputed. Customer claims they were charged for 200 endpoints but only have 175 active. Escalated to billing team for review.</p>",
+      "createdBy": {
+        "id": "analyst-002",
+        "name": "Marcus Johnson"
+      },
+      "createdAt": "2026-01-17T13:08:00Z"
+    },
+    {
+      "id": "note-006",
+      "accountId": "acc-003",
+      "category": "MDR",
+      "content": "<p>Critical alert triggered at 02:47 UTC. Detected Cobalt Strike beacon on PROD-WEB-03. Immediately isolated the server and initiated incident response. Root cause: unpatched Log4j vulnerability. Customer IT team notified and remediation in progress.</p>",
+      "createdBy": {
+        "id": "analyst-001",
+        "name": "Sarah Chen"
+      },
+      "createdAt": "2026-01-21T03:15:00Z"
+    },
+    {
+      "id": "note-007",
+      "accountId": "acc-003",
+      "category": "General",
+      "content": "<p>Customer requested read-only API access for their SIEM integration. Submitted access request through partner portal.</p>",
+      "createdBy": {
+        "id": "analyst-003",
+        "name": "Elena Rodriguez"
+      },
+      "createdAt": "2026-01-14T10:30:00Z"
+    },
+    {
+      "id": "note-008",
+      "accountId": "acc-004",
+      "category": "Billing",
+      "content": "<p>Payment overdue by 45 days. Multiple attempts to contact accounts payable unsuccessful. Escalated to account manager for intervention.</p>",
+      "createdBy": {
+        "id": "analyst-002",
+        "name": "Marcus Johnson"
+      },
+      "createdAt": "2026-01-16T08:45:00Z"
+    },
+    {
+      "id": "note-009",
+      "accountId": "acc-004",
+      "category": "MDR",
+      "content": "<p>False positive rate higher than expected on POS terminals. Tuned detection rules to reduce noise while maintaining coverage. Will monitor for one week before next adjustment.</p>",
+      "createdBy": {
+        "id": "analyst-001",
+        "name": "Sarah Chen"
+      },
+      "createdAt": "2026-01-12T15:55:00Z"
+    },
+    {
+      "id": "note-010",
+      "accountId": "acc-005",
+      "category": "General",
+      "content": "<p>New customer onboarding complete. All 85 endpoints reporting. Scheduled 30-day check-in for Feb 10.</p>",
+      "createdBy": {
+        "id": "analyst-003",
+        "name": "Elena Rodriguez"
+      },
+      "createdAt": "2026-01-10T14:00:00Z"
+    }
+  ]
+}
