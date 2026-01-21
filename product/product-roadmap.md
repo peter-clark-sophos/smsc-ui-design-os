@@ -13,3 +13,6 @@ The core analyst workflow — pick up cases from Taegis and Genesys queues, inve
 
 ### 4. Workforce Management
 Analyst presence status, shift visibility, and real-time team capacity monitoring for managers to balance load and ensure SLA compliance.
+
+### 5. Notes
+Create, view, update, and delete customer notes with rich HTML content. A sortable table view displays notes with category, content preview, author, and timestamp.
