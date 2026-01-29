@@ -20,5 +20,8 @@ A dedicated section where analysts can manage customer notes. Notes are linked t
 - Row actions for edit and delete
 - Delete confirmation dialog before removing a note
 
+## Design References
+None - uses global component library
+
 ## Configuration
 - shell: true

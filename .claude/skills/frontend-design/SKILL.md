@@ -8,6 +8,20 @@ This skill guides creation of distinctive, production-grade frontend interfaces 
 
 The user provides frontend requirements: a component, page, application, or interface to build. They may include context about the purpose, audience, or technical constraints.
 
+## Component Library Override
+
+**IMPORTANT:** Before applying creative direction, check if a component library exists at:
+- `product/design-system/component-library.md`
+- `product/design-system/components/`
+
+If a component library exists with Storybook screenshots or design references:
+- **USE THOSE COMPONENTS** as the primary visual guide
+- Match their styling, spacing, colors, and patterns exactly
+- Do NOT apply creative reinterpretation - consistency with the design system is paramount
+- The component library represents the established design language
+
+Only apply the creative guidance below when NO component library exists.
+
 ## Design Thinking
 
 Before coding, understand the context and commit to a BOLD aesthetic direction:

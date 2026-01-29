@@ -64,7 +64,21 @@ Use AskUserQuestion with options:
 
 If no shell design exists yet, skip this question and default to using the shell.
 
-## Step 6: Present Draft and Refine
+## Step 6: Ask About Section-Specific References (Optional)
+
+Note: The global component library at `product/design-system/components/` applies to ALL sections automatically. This step is for section-specific references that supplement the global library.
+
+Ask the user if they have any section-specific design references:
+
+"The global component library will be used for this section's design. Do you have any **additional references specific to this section**? (e.g., mockups for a unique layout or workflow)
+
+Most sections don't need this - the component library covers common patterns."
+
+Use AskUserQuestion with options:
+- "Yes, I have section-specific references" - Note this in the spec
+- "No, use component library only" - Proceed (this is the common case)
+
+## Step 7: Present Draft and Refine
 
 Once you have enough information, present a draft specification:
 
@@ -85,11 +99,13 @@ Once you have enough information, present a draft specification:
 
 **Display:** [Inside app shell / Standalone]
 
+**Design References:** [Yes - add to references folder / None]
+
 Does this capture everything? Would you like to adjust anything?"
 
 Iterate until the user is satisfied. Don't add features that weren't discussed. Don't leave out features that were discussed.
 
-## Step 7: Create the Spec File
+## Step 8: Create the Spec File
 
 Once the user approves, create the file at `product/sections/[section-id]/spec.md` with this exact format:
 
@@ -111,6 +127,12 @@ Once the user approves, create the file at `product/sections/[section-id]/spec.m
 - [Requirement 3]
 [Add all requirements discussed]
 
+## Design References
+[If user has section-specific references:]
+- `references/[filename].png` - [Brief description]
+
+[If no section-specific references: "None - uses global component library"]
+
 ## Configuration
 - shell: [true/false]
 ```
@@ -118,14 +140,17 @@ Once the user approves, create the file at `product/sections/[section-id]/spec.m
 **Important:**
 - Set `shell: true` if the section should display inside the app shell (this is the default)
 - Set `shell: false` if the section should display as a standalone page without the shell
+- If the user indicated they have design references, remind them to add files to `product/sections/[section-id]/references/`
 
 The section-id is the slug version of the section title (lowercase, hyphens instead of spaces).
 
-## Step 8: Confirm and Next Steps
+## Step 9: Confirm and Next Steps
 
 Let the user know:
 
 "I've created the specification at `product/sections/[section-id]/spec.md`.
+
+[If user has design references]: Remember to add your reference images to `product/sections/[section-id]/references/` before running `/design-screen`.
 
 You can review the spec on the section page. When you're ready, run `/sample-data` to create sample data for this section."
 

@@ -45,13 +45,60 @@ If shell exists, the screen design will render inside the shell in Design OS. If
 
 "Note: An application shell hasn't been designed yet. The screen design will render standalone. Consider running `/design-shell` first to see section screen designs in the full app context."
 
-## Step 3: Analyze Requirements
+## Step 3: Check for Component Library
 
-Read and analyze all three files:
+Check if a global component library exists with design system references:
+
+1. Check if `product/design-system/component-library.md` exists
+2. List the folders in `product/design-system/components/`
+
+**If component library exists:**
+
+Read `product/design-system/component-library.md` to understand the available components.
+
+For each component folder in `product/design-system/components/`:
+1. Read any `.md` files (README.md or other documentation) to understand:
+   - Component purpose and usage guidelines
+   - Available variants and states
+   - Props and configuration options
+   - Do's and don'ts
+
+2. Read/view any image files (`.png`, `.jpg`, `.webp`) to understand:
+   - Visual appearance and styling
+   - Layout patterns and spacing
+   - Interactive states
+   - Color usage
+
+"I found a component library with the following components:
+
+[List each component folder found]
+
+I'll use these components as the foundation for the screen design."
+
+**IMPORTANT:** When a component library exists, you MUST:
+- Use these components as the visual foundation
+- Match their styling, spacing, and patterns exactly
+- Follow the usage guidelines in the documentation
+- NOT create new designs from scratch for components that exist in the library
+
+**If no component library exists**, proceed with the frontend-design skill for creative direction.
+
+### Section-Specific References (Optional)
+
+Additionally, check if section-specific references exist:
+- Check the `## Design References` section in `spec.md`
+- Check if `product/sections/[section-id]/references/` folder exists
+
+Section-specific references supplement the global component library for that section's unique needs.
+
+## Step 4: Analyze Requirements
+
+Read and analyze all required files:
 
 1. **spec.md** - Understand the user flows and UI requirements
 2. **data.json** - Understand the data structure and sample content
 3. **types.ts** - Understand the TypeScript interfaces and available callbacks
+4. **references/** - If present, use as visual guidance for the design
 
 Identify what views are needed based on the spec. Common patterns:
 
@@ -59,7 +106,7 @@ Identify what views are needed based on the spec. Common patterns:
 - Detail view (showing a single item)
 - Form/create view (for adding/editing)
 
-## Step 4: Clarify the Screen Design Scope
+## Step 5: Clarify the Screen Design Scope
 
 If the spec implies multiple views, use the AskUserQuestion tool to confirm which view to build first:
 
@@ -72,13 +119,13 @@ Which view should I create first?"
 
 If there's only one obvious view, proceed directly.
 
-## Step 5: Invoke the Frontend Design Skill
+## Step 6: Invoke the Frontend Design Skill
 
 Before creating the screen design, read the `frontend-design` skill to ensure high-quality design output.
 
 Read the file at `.claude/skills/frontend-design/SKILL.md` and follow its guidance for creating distinctive, production-grade interfaces.
 
-## Step 6: Create the Props-Based Component
+## Step 7: Create the Props-Based Component
 
 Create the main component file at `src/sections/[section-id]/components/[ViewName].tsx`.
 
@@ -126,10 +173,12 @@ export function InvoiceList({
 
 ### Design Requirements
 
+- **Use component library:** If `product/design-system/components/` contains reference images, use them as the primary visual guide. Match their styling exactly.
 - **Mobile responsive:** Use Tailwind responsive prefixes (`sm:`, `md:`, `lg:`) and ensure the design layout works gracefully on mobile, tablet and desktop screen sizes.
 - **Light & dark mode:** Use `dark:` variants for all colors
 - **Use design tokens:** If defined, apply the product's color palette and typography
-- **Follow the frontend-design skill:** Create distinctive, memorable interfaces
+- **Follow section references:** If section-specific references exist, use them for that section's unique patterns
+- **Follow the frontend-design skill:** When no component library exists, create distinctive, memorable interfaces
 
 ### Applying Design Tokens
 
@@ -161,7 +210,7 @@ export function InvoiceList({
 - No routing logic - callbacks handle navigation intent
 - No navigation elements (shell handles navigation)
 
-## Step 7: Create Sub-Components (If Needed)
+## Step 8: Create Sub-Components (If Needed)
 
 For complex views, break down into sub-components. Each sub-component should also be props-based.
 
@@ -218,7 +267,7 @@ export function InvoiceList({ invoices, onView, onEdit, onDelete }: InvoiceListP
 }
 ```
 
-## Step 8: Create the Preview Wrapper
+## Step 9: Create the Preview Wrapper
 
 Create a preview wrapper at `src/sections/[section-id]/[ViewName].tsx` (note: this is in the section root, not in components/).
 
@@ -252,7 +301,7 @@ The preview wrapper:
 - Is NOT exported to the user's codebase - it's only for Design OS
 - **Will render inside the shell** if one has been designed
 
-## Step 9: Create Component Index
+## Step 10: Create Component Index
 
 Create an index file at `src/sections/[section-id]/components/index.ts` to cleanly export all components.
 
@@ -264,7 +313,7 @@ export { InvoiceRow } from './InvoiceRow'
 // Add other sub-components as needed
 ```
 
-## Step 10: Confirm and Next Steps
+## Step 11: Confirm and Next Steps
 
 Let the user know:
 
@@ -298,7 +347,10 @@ If the spec indicates additional views are needed:
 
 ## Important Notes
 
-- ALWAYS read the `frontend-design` skill before creating screen designs
+- ALWAYS check for a component library at `product/design-system/component-library.md` and `product/design-system/components/` FIRST
+- When a component library exists, it takes priority - match those patterns exactly
+- Read the `frontend-design` skill for creative guidance when no component library exists
+- Section-specific references in `product/sections/[section-id]/references/` supplement the global library
 - Components MUST be props-based - never import data.json in exportable components
 - The preview wrapper is the ONLY file that imports data.json
 - Use TypeScript interfaces from types.ts for all props
